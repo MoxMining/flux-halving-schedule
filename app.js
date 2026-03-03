@@ -133,6 +133,8 @@ async function init() {
     const table = document.getElementById("scheduleTable");
     table.innerHTML = "";
 
+    nextReductionTime = null; // reset before filling
+
     for (let event of events) {
 
         if (event.block > currentHeight && !nextReductionTime) {
@@ -159,9 +161,13 @@ async function init() {
     const progress = Math.min((currentHeight / 6000000) * 100, 100);
     document.getElementById("progressFill").style.width = progress + "%";
     document.getElementById("progressText").innerText =
-        progress.toFixed(2) + "% of emission schedule completed";
+        progress.toFixed(2) + "% of current halving schedule completed";
 
-    startCountdown();
+    // countdown already running; no need to restart it repeatedly
 }
 
+// initial load
 init();
+
+// refresh data every minute without reloading page
+setInterval(init, 60000);
