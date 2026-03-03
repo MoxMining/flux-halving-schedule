@@ -168,6 +168,7 @@ async function init() {
 
 // initial load
 init();
+startCountdown();
 
 // refresh data every minute without reloading page
 setInterval(init, 60000);
